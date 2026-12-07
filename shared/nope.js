@@ -105,14 +105,21 @@ var nope = {
     drawer.setAttribute("data-open", "false");
     drawer.setAttribute("aria-label", "nope tools");
 
-    var html = '<a class="brand-title" href="' + NOPE_ROOT + 'index.html" style="color:inherit;text-decoration:none">' +
-      "<strong>Nope Tools</strong><span>by nope.design</span></a>";
+    var html = '<ul class="drawer-list">';
     NOPE_TOOLS.forEach(function (tool) {
       if (tool.soon) return;
-      html += '<a class="drawer-link" href="' + NOPE_ROOT + tool.path + 'index.html"' +
-        (tool.id === currentId ? ' aria-current="page"' : "") + ">" +
-        nopeIcon(tool.icon) + "<span>" + tool.name + "</span></a>";
+      var current = tool.id === currentId;
+      html += '<li><a class="drawer-link" href="' + NOPE_ROOT + tool.path + 'index.html"' +
+        (current ? ' aria-current="page"' : "") + ">" +
+        nopeIcon(tool.icon) +
+        '<span class="drawer-link-name">' + tool.name + "</span>" +
+        // Il tool aperto lo dice a parole, gli altri hanno la freccia
+        (current ? '<span class="drawer-link-end mono">aperto</span>'
+                 : '<span class="drawer-link-end">' + nopeIcon("arrow-right") + "</span>") +
+        "</a></li>";
     });
+    html += "</ul>";
+    html += '<a class="drawer-logo" href="' + NOPE_ROOT + 'index.html" aria-label="nope.design — tutti i tool">nope.design</a>';
     drawer.innerHTML = html;
     // Subito dopo il bottone: così con Tab si entra nel menu nell'ordine giusto
     toggle.insertAdjacentElement("afterend", drawer);
