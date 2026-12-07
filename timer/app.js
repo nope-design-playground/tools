@@ -52,9 +52,22 @@ var el = {
 /* --- Geometria ----------------------------------------------------------- */
 
 // Punto sul cerchio. L'angolo è in gradi, 0 = in alto, crescente in senso orario.
-function pointAt(angle, radius) {
+function pointAt(angle, radius, center) {
+  var c = center === undefined ? CENTER : center;
   var rad = (angle - 90) * Math.PI / 180;
-  return { x: CENTER + radius * Math.cos(rad), y: CENTER + radius * Math.sin(rad) };
+  return { x: c + radius * Math.cos(rad), y: c + radius * Math.sin(rad) };
+}
+
+// Tracciato SVG di un arco che parte dall'alto e va in senso antiorario per "angle" gradi
+function arcPath(angle, radius, center) {
+  if (angle <= 0.01) return "";
+  var top = pointAt(0, radius, center);
+  if (angle >= 359.9) {
+    return "M" + top.x + "," + top.y + " A" + radius + "," + radius + " 0 1,1 " + (top.x - 0.01) + "," + top.y;
+  }
+  var start = pointAt(-angle, radius, center);
+  var large = angle > 180 ? 1 : 0;
+  return "M" + start.x + "," + start.y + " A" + radius + "," + radius + " 0 " + large + ",1 " + top.x + "," + top.y;
 }
 
 // Angolo (antiorario dall'alto) che corrisponde a un certo numero di secondi
@@ -97,15 +110,7 @@ function render() {
   var angle = angleFor(seconds);
 
   // Arco blu: parte dall'alto e va in senso antiorario per "angle" gradi
-  if (seconds <= 0) {
-    el.arc.setAttribute("d", "");
-  } else if (angle >= 359.9) {
-    el.arc.setAttribute("d", "M300,80 A220,220 0 1,1 299.99,80");
-  } else {
-    var start = pointAt(-angle, ARC_RADIUS);
-    var large = angle > 180 ? 1 : 0;
-    el.arc.setAttribute("d", "M" + start.x + "," + start.y + " A220,220 0 " + large + ",1 300,80");
-  }
+  el.arc.setAttribute("d", arcPath(angle, ARC_RADIUS));
 
   // Maniglia all'estremità mobile dell'arco
   var h = pointAt(-angle, ARC_RADIUS);
@@ -165,11 +170,13 @@ function renderSplit() {
     if (state.done) progress = 1;
     var isDone = progress >= 1;
     var isCurrent = !isDone && i + 1 === current && (state.running || elapsed > 0);
-    item.style.setProperty("--progress", progress);
     item.classList.toggle("is-done", isDone);
     item.classList.toggle("is-current", isCurrent);
-    // Lo stato si legge anche senza colori: spunta per i completati, testo per gli screen reader
-    item.innerHTML = isDone ? nopeIcon("check") : "<span>" + (i + 1) + "</span>";
+    // Mini quadrante: l'arco blu è il tempo che resta in questo step.
+    // Lo stato si legge anche senza colori: arco pieno / che cala / spunta.
+    var arc = item.querySelector(".step-arc");
+    arc.setAttribute("d", arcPath((1 - progress) * 360, 36, 50));
+    item.querySelector(".step-label").innerHTML = isDone ? nopeIcon("check") : String(i + 1);
     item.setAttribute("aria-label", "Step " + (i + 1) + (isDone ? ", completato" : isCurrent ? ", in corso" : ""));
     if (isCurrent) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
   }
@@ -182,6 +189,12 @@ function buildSteps() {
   for (var i = 0; i < state.steps; i++) {
     var li = document.createElement("li");
     li.className = "step";
+    li.innerHTML =
+      '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<circle class="step-face" cx="50" cy="50" r="46"></circle>' +
+        '<path class="step-arc" d=""></path>' +
+      "</svg>" +
+      '<span class="step-label"></span>';
     el.steps.appendChild(li);
   }
 }
