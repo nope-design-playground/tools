@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nope Tools — by nope.design</title>
+  <meta name="description" content="Strumenti semplici e gratuiti per lezioni e workshop di design. Funzionano nel browser, senza raccogliere dati.">
+  <link rel="stylesheet" href="shared/nope.css">
+  <style>
+    .catalog { max-width: 960px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+    .catalog header { margin-bottom: var(--space-7); }
+    .catalog h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 1; letter-spacing: -0.02em; }
+    .catalog header p { margin-top: var(--space-4); max-width: 40ch; font-size: var(--text-lg); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5); }
+    .tool-card { display: flex; flex-direction: column; gap: var(--space-3); color: inherit; text-decoration: none; }
+    .tool-card .icon { font-size: var(--text-3xl); color: var(--accent); }
+    a.tool-card:hover { box-shadow: -8px 8px 0 0 var(--accent); }
+    .tool-card[aria-disabled="true"] { opacity: 0.6; box-shadow: none; }
+    .tool-card .tag { align-self: flex-start; }
+    .catalog footer { margin-top: var(--space-8); font-size: var(--text-sm); }
+    .catalog footer p + p { margin-top: var(--space-2); }
+  </style>
+</head>
+<body>
+  <main class="catalog">
+    <header>
+      <h1>Nope Tools</h1>
+      <p class="mono muted">by nope.design</p>
+      <p>Strumenti semplici per lezioni e workshop di design. Funzionano nel browser: nessun account, nessun dato raccolto.</p>
+    </header>
+
+    <div class="tools-grid" id="tools"></div>
+
+    <footer class="muted">
+      <p>Tutto avviene sul tuo dispositivo: nessun server, nessun cookie, nessun tracciamento. Alcune preferenze (per esempio l'ultimo tempo impostato) restano salvate solo nel tuo browser.</p>
+      <p>Open source su <a href="https://github.com/nope-design-playground/tools">GitHub</a> · Codice MIT · <a href="shared/index.html">Design system</a></p>
+    </footer>
+  </main>
+
+  <script src="shared/icons.js"></script>
+  <script src="shared/nope.js"></script>
+  <script>
+    var grid = document.getElementById("tools");
+    grid.innerHTML = NOPE_TOOLS.map(function (tool) {
+      var inner = nopeIcon(tool.icon) +
+        "<h2>" + tool.name + "</h2>" +
+        "<p>" + tool.description + "</p>" +
+        (tool.soon ? '<span class="tag">In arrivo</span>' : "");
+      return tool.soon
+        ? '<div class="card tool-card" aria-disabled="true">' + inner + "</div>"
+        : '<a class="card tool-card" href="' + tool.path + 'index.html">' + inner + "</a>";
+    }).join("");
+  </script>
+</body>
+</html>

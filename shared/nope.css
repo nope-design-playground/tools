@@ -1,0 +1,492 @@
+/* =========================================================================
+   nope.css — design system di nope tools
+   https://nope.design/tools
+
+   Struttura:
+   1. Font (self-hosted, nessuna chiamata esterna)
+   2. Token (colori, tipografia, spazi, raggi, ombre)
+   3. Base
+   4. Layout
+   5. Componenti
+   6. Utility
+
+   I token corrispondono alle variabili Figma del kit nope.design
+   (collezione "Nope"). Se cambi un valore qui, cambialo anche in Figma.
+   ========================================================================= */
+
+
+/* 1. FONT ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/space-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/space-mono-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/space-mono-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/space-mono-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+/* 2. TOKEN --------------------------------------------------------------- */
+
+:root {
+  /* Colori — palette nope.design (variabili Figma color/*) */
+  --color-blue: #001bff;
+  --color-ink: #282828;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-yellow: #eaff00;
+  --color-pink: #f79cff;
+  --color-grey-blue: #d5e1e1;
+  --color-grey: #ebebeb;
+  --color-green: #00a550;
+  --color-amber: #ffbf00;
+  --color-red: #ff3333;
+  --color-blue-soft: #7f8dff; /* blu al 50% su bianco: stati secondari, progressi */
+
+  /* Ruoli: usa questi nei componenti, non i colori diretti */
+  --bg: var(--color-grey-blue);       /* sfondo pagina */
+  --surface: var(--color-white);      /* card, pannelli */
+  --text: var(--color-ink);           /* testo principale */
+  --text-muted: #6b7272;              /* testo secondario */
+  --accent: var(--color-blue);        /* azione principale, focus */
+  --on-accent: var(--color-white);    /* testo su accent */
+  --highlight: var(--color-yellow);   /* evidenziazione */
+  --border: var(--color-ink);
+  --success: var(--color-green);
+  --warning: var(--color-amber);
+  --danger: var(--color-red);
+
+  /* Tipografia */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-md: 1rem;      /* 16 — Body/Small */
+  --text-lg: 1.25rem;   /* 20 — Body/Large, Label */
+  --text-xl: 1.5rem;    /* 24 — Title/Small, Number/Small */
+  --text-2xl: 1.875rem; /* 30 — Title/Large */
+  --text-3xl: 2.5rem;   /* 40 — Number/Large */
+  --text-4xl: 3.75rem;  /* 60 — Chapter/Large */
+  --text-display: clamp(4rem, 18vw, 16rem); /* numeri giganti da proiettare */
+
+  /* Spazi (scala da 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Forme */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --border-width: 2px;
+
+  /* Ombra "offset" del kit (Shadow/Offset): piena, senza sfocatura */
+  --shadow-offset: -4px 4px 0 0 var(--accent);
+  --shadow-offset-ink: -4px 4px 0 0 var(--color-ink);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+}
+
+
+/* 3. BASE ---------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--text-2xl); font-weight: 700; line-height: 1.1; }
+h2 { font-size: var(--text-xl); font-weight: 700; line-height: 1.3; }
+h3 { font-size: var(--text-lg); font-weight: 500; line-height: 1.2; }
+
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* 4. LAYOUT -------------------------------------------------------------- */
+
+/* Pagina di un tool: header in alto, contenuto centrato, comandi in basso */
+.tool {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--space-5);
+  gap: var(--space-5);
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.tool-main {
+  display: grid;
+  place-items: center;
+}
+
+.tool-footer {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Titolo "Nome tool / by nope.design" */
+.brand-title { display: flex; flex-direction: column; gap: var(--space-1); }
+.brand-title strong { font-size: var(--text-xl); font-weight: 700; line-height: 1; }
+.brand-title span { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-muted); }
+
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+
+
+/* 5. COMPONENTI ---------------------------------------------------------- */
+
+/* --- Bottone ---
+   <button class="btn">…</button>               primario (blu)
+   <button class="btn btn--secondary">…</button> bianco con bordo blu
+   <button class="btn btn--dark">…</button>      nero
+   <button class="btn btn--yellow">…</button>    giallo
+   <button class="btn btn--ghost">…</button>     solo testo
+   <button class="btn btn--icon">…</button>      tondo, solo icona
+   Taglie: btn--sm, btn--lg */
+.btn {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--on-accent);
+  --btn-border: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: var(--border-width) solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+.btn:hover { box-shadow: var(--shadow-offset-ink); transform: translate(2px, -2px); }
+.btn:active { box-shadow: none; transform: none; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
+
+.btn--secondary { --btn-bg: var(--surface); --btn-fg: var(--text); --btn-border: var(--accent); box-shadow: var(--shadow-offset); }
+.btn--secondary:hover { box-shadow: -6px 6px 0 0 var(--accent); }
+.btn--dark { --btn-bg: var(--color-ink); --btn-fg: var(--color-white); --btn-border: var(--color-ink); }
+.btn--yellow { --btn-bg: var(--color-yellow); --btn-fg: var(--color-ink); --btn-border: var(--color-ink); }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--text); --btn-border: transparent; }
+.btn--ghost:hover { box-shadow: none; transform: none; background: rgba(0, 0, 0, 0.06); }
+
+.btn--sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--text-sm); }
+.btn--lg { min-height: 60px; padding: 0 var(--space-6); font-size: var(--text-lg); }
+.btn--icon { width: 48px; padding: 0; }
+.btn--icon.btn--sm { width: 36px; }
+.btn--icon.btn--lg { width: 60px; }
+
+/* --- Tag (etichetta) ---
+   <span class="tag">…</span>  varianti: tag--blue, tag--yellow, tag--dark */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.tag--blue { background: var(--accent); color: var(--on-accent); }
+.tag--yellow { background: var(--color-yellow); border-color: var(--color-ink); color: var(--color-ink); }
+.tag--dark { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+
+/* --- Card ---
+   <div class="card">…</div>  varianti: card--blue, card--grey, card--flat (senza ombra) */
+.card {
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-offset);
+}
+.card--blue { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-offset-ink); border-color: var(--accent); }
+.card--grey { background: var(--color-grey-blue); }
+.card--flat { box-shadow: none; }
+
+/* --- Interruttore (toggle) ---
+   <label class="switch"><input type="checkbox"><span>Split</span></label> */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-weight: 500;
+}
+.switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition: transform var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+.switch input:checked { background: var(--accent); border-color: var(--accent); }
+.switch input:checked::before { transform: translateX(22px); background: var(--color-white); }
+
+/* --- Stepper (− 3 +) ---
+   <div class="stepper"><button>−</button><output>3</output><button>+</button></div> */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: var(--border-width) solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+.stepper button:hover { background: var(--accent); color: var(--on-accent); }
+.stepper button:disabled { opacity: 0.3; cursor: not-allowed; background: var(--surface); color: var(--accent); }
+.stepper output {
+  min-width: 2.5ch;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+/* --- Selettore a segmenti (ITA / EN) ---
+   <div class="segmented" role="radiogroup">
+     <label><input type="radio" name="lang" checked><span>ITA</span></label> … </div> */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-grey);
+}
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented span {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.segmented input:checked + span { background: var(--accent); color: var(--on-accent); }
+.segmented input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* --- Campo di testo ---
+   <label class="field"><span>Etichetta</span><input class="input"></label> */
+.field { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); font-weight: 500; }
+.input {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--text-md);
+}
+.input:focus { outline: none; border-color: var(--accent); box-shadow: var(--shadow-offset); }
+textarea.input { min-height: 120px; padding: var(--space-3) var(--space-4); resize: vertical; }
+
+/* --- Area di caricamento file ---
+   <label class="dropzone"><input type="file" hidden> Trascina qui le immagini</label>
+   Aggiungi la classe is-over durante il drag. */
+.dropzone {
+  display: grid;
+  place-items: center;
+  gap: var(--space-3);
+  min-height: 200px;
+  padding: var(--space-6);
+  border: var(--border-width) dashed var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--accent);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+.dropzone .icon { font-size: var(--text-3xl); }
+.dropzone.is-over { background: var(--color-yellow); color: var(--color-ink); border-color: var(--color-ink); }
+
+/* --- Display numerico grande (timer, punteggi) ---
+   <div class="display">9:59</div>  taglie: display--md */
+.display {
+  font-family: var(--font-mono);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.display--md { font-size: clamp(2.5rem, 8vw, 5rem); }
+
+/* --- Pannello laterale (menu dei tool) ---
+   <nav class="drawer" data-open="false">…</nav> */
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(280px, 85vw);
+  padding: var(--space-5);
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 240ms var(--ease), visibility 0s linear 240ms;
+}
+.drawer[data-open="true"] { transform: none; visibility: visible; transition-delay: 0s; }
+.drawer-toggle { position: relative; z-index: 21; }
+.drawer[data-open="true"] ~ .drawer-toggle,
+.drawer-toggle[aria-expanded="true"] { color: var(--color-white); }
+.drawer .brand-title { margin: var(--space-5) 0; }
+.drawer .brand-title span { color: inherit; opacity: 0.8; }
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-white);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.drawer-link .icon { color: var(--accent); font-size: var(--text-lg); }
+.drawer-link:hover { background: transparent; color: var(--color-white); }
+.drawer-link:hover .icon { color: inherit; }
+.drawer-link[aria-current="page"] { background: transparent; color: var(--color-white); }
+.drawer-link[aria-current="page"] .icon { color: inherit; }
+
+
+/* 6. UTILITY ------------------------------------------------------------- */
+
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--text-muted); }
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* In modalità schermo intero nascondi tutto ciò che ha .hide-fullscreen */
+:fullscreen .hide-fullscreen { display: none !important; }
