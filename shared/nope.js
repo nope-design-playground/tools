@@ -1,0 +1,148 @@
+/* =========================================================================
+   nope.js — funzioni condivise da tutti i nope tools
+   Nessuna dipendenza, nessuna chiamata di rete. Funziona anche aprendo
+   i file direttamente dal computer (file://).
+   ========================================================================= */
+
+/* Elenco dei tool: alimenta il menu laterale e la pagina catalogo.
+   Per aggiungere un tool aggiungi una riga qui. */
+var NOPE_TOOLS = [
+  { id: "timer", name: "Timer", icon: "stopwatch", path: "timer/", soon: true,
+    description: "Timer visivo da proiettare durante le attività. Con lo split divide il tempo in step." },
+  { id: "mixer", name: "Mixer", icon: "shuffle", path: "mixer/", soon: true,
+    description: "Genera brief di progetto mescolando persone, comportamenti e contesti." },
+  { id: "quiz", name: "Quiz", icon: "circle-question", path: "quiz/", soon: true,
+    description: "Carica le tue immagini e trasformale in un quiz a scelta multipla." }
+];
+/* soon: true = in arrivo. Il tool compare nel catalogo ma non è ancora cliccabile.
+   Toglilo quando la cartella del tool è pronta. */
+
+/* Percorso della cartella principale, ricavato dalla posizione di questo file.
+   Serve per costruire i link sia online sia in locale. */
+var NOPE_ROOT = (function () {
+  var src = document.currentScript && document.currentScript.src;
+  return src ? src.replace(/shared\/nope\.js.*$/, "") : "./";
+})();
+
+var nope = {
+
+  /* --- Memoria locale (solo preferenze, resta nel browser) ------------- */
+  load: function (key, fallback) {
+    try {
+      var value = localStorage.getItem("nope:" + key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch (e) { return fallback; }
+  },
+  save: function (key, value) {
+    try { localStorage.setItem("nope:" + key, JSON.stringify(value)); } catch (e) { /* storage non disponibile: pazienza */ }
+  },
+
+  /* --- Schermo intero -------------------------------------------------- */
+  toggleFullscreen: function () {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  },
+
+  /* --- Schermo sempre acceso (mentre un timer gira) ------------------- */
+  _wakeLock: null,
+  keepAwake: function (on) {
+    if (!("wakeLock" in navigator)) return;
+    if (on && !nope._wakeLock) {
+      navigator.wakeLock.request("screen").then(function (lock) { nope._wakeLock = lock; }).catch(function () {});
+    } else if (!on && nope._wakeLock) {
+      nope._wakeLock.release();
+      nope._wakeLock = null;
+    }
+  },
+
+  /* --- Suono (generato dal browser, nessun file audio) ---------------- */
+  _audio: null,
+  beep: function (times, frequency) {
+    times = times || 1;
+    frequency = frequency || 880;
+    try {
+      nope._audio = nope._audio || new (window.AudioContext || window.webkitAudioContext)();
+      var ctx = nope._audio;
+      for (var i = 0; i < times; i++) {
+        var start = ctx.currentTime + i * 0.35;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.4, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.32);
+      }
+    } catch (e) { /* audio non disponibile */ }
+  },
+
+  /* --- Formattazione tempo: 125 secondi → "2:05" ---------------------- */
+  formatTime: function (totalSeconds) {
+    var s = Math.max(0, Math.ceil(totalSeconds));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return h > 0 ? h + ":" + pad(m) + ":" + pad(sec) : m + ":" + pad(sec);
+  },
+
+  /* --- Menu laterale con l'elenco dei tool ---------------------------- */
+  /* Nell'HTML: <button class="btn btn--ghost btn--icon drawer-toggle" data-drawer-toggle aria-label="Menu"><i data-icon="bars"></i></button>
+     Il pannello viene creato da qui. */
+  initDrawer: function (currentId) {
+    var toggle = document.querySelector("[data-drawer-toggle]");
+    if (!toggle) return;
+
+    var drawer = document.createElement("nav");
+    drawer.className = "drawer";
+    drawer.id = "nope-drawer";
+    drawer.setAttribute("data-open", "false");
+    drawer.setAttribute("aria-label", "nope tools");
+
+    var html = '<a class="brand-title" href="' + NOPE_ROOT + 'index.html" style="color:inherit;text-decoration:none">' +
+      "<strong>Nope Tools</strong><span>by nope.design</span></a>";
+    NOPE_TOOLS.forEach(function (tool) {
+      if (tool.soon) return;
+      html += '<a class="drawer-link" href="' + NOPE_ROOT + tool.path + 'index.html"' +
+        (tool.id === currentId ? ' aria-current="page"' : "") + ">" +
+        nopeIcon(tool.icon) + "<span>" + tool.name + "</span></a>";
+    });
+    drawer.innerHTML = html;
+    // Subito dopo il bottone: così con Tab si entra nel menu nell'ordine giusto
+    toggle.insertAdjacentElement("afterend", drawer);
+
+    toggle.setAttribute("aria-controls", "nope-drawer");
+    toggle.setAttribute("aria-expanded", "false");
+
+    toggle.setAttribute("aria-label", "Apri il menu dei tool");
+
+    function isOpen() { return drawer.getAttribute("data-open") === "true"; }
+
+    function setOpen(open) {
+      drawer.setAttribute("data-open", String(open));
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Chiudi il menu dei tool" : "Apri il menu dei tool");
+      toggle.innerHTML = nopeIcon(open ? "xmark" : "bars");
+      // Accessibilità: aprendo il menu il focus va al primo link
+      if (open) {
+        var first = drawer.querySelector("a");
+        if (first) first.focus();
+      }
+    }
+    toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+    document.addEventListener("keydown", function (e) {
+      // Esc chiude il menu e riporta il focus sul bottone
+      if (e.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); }
+    });
+    // Se il focus esce dal menu (es. Tab oltre l'ultimo link), il menu si chiude
+    drawer.addEventListener("focusout", function (e) {
+      if (isOpen() && e.relatedTarget && !drawer.contains(e.relatedTarget) && e.relatedTarget !== toggle) setOpen(false);
+    });
+  }
+};
