@@ -89,6 +89,10 @@ prova da sola tastiera, zoom 200%, schermo stretto, screen reader (VoiceOver o N
 
 ## Workflow
 
+- **Versione dei file**: i link a CSS e JS hanno `?v=AAAAMMGG` (es. `nope.css?v=20261207`).
+  Quando modifichi un file in `shared/` o di un tool, aggiorna la data in tutte le pagine che lo usano,
+  così i browser non tengono la versione vecchia in cache.
+
 - Si lavora su un branch e si apre una pull request verso `main`. Il merge su `main` pubblica il sito.
 - Idee, bug e nuovi tool: GitHub Issues.
 - Commit e testi in italiano.
