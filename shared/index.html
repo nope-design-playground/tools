@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design system — Nope Tools</title>
-  <link rel="stylesheet" href="nope.css?v=20261207d">
+  <link rel="stylesheet" href="nope.css?v=20261207e">
   <style>
     /* Stili solo per questa pagina vetrina */
     .ds { max-width: 1040px; margin: 0 auto; padding: var(--space-7) var(--space-5) var(--space-8); }
     .ds > header { margin-bottom: var(--space-7); }
     .ds section { margin-top: var(--space-8); }
     .ds section > h2 { margin-bottom: var(--space-2); }
-    .ds section > p { margin-bottom: var(--space-5); color: var(--text-muted); max-width: 60ch; }
+    .ds section > h2 { margin-bottom: var(--space-5); }
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
     .swatch div { height: 80px; border-radius: var(--radius-sm); border: 1px solid rgba(0,0,0,.15); }
     .swatch code { display: block; margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); }
@@ -34,19 +34,15 @@
     <header class="stack">
       <a href="../index.html" class="btn btn--ghost btn--sm" style="align-self:flex-start"><i data-icon="arrow-left"></i> Nope Tools</a>
       <h1 style="font-size:var(--text-4xl)">Design system</h1>
-      <p class="mono muted">shared/nope.css</p>
-      <p>Tutti gli elementi disponibili per costruire i tool. Copia l'HTML dagli esempi: le classi sono documentate dentro <code>nope.css</code>.</p>
     </header>
 
     <section aria-labelledby="t-colori">
       <h2 id="t-colori">Colori</h2>
-      <p>Gli stessi valori delle variabili Figma del kit nope.design.</p>
       <ul class="swatches" id="swatches"></ul>
     </section>
 
     <section aria-labelledby="t-contrasto">
       <h2 id="t-contrasto">Combinazioni accessibili</h2>
-      <p>Rapporti di contrasto WCAG delle coppie testo/sfondo consentite. AAA = almeno 7:1 per il testo normale, AA = almeno 4,5:1.</p>
       <div class="panel">
         <table class="a11y-table">
           <thead><tr><th scope="col">Testo</th><th scope="col">Sfondo</th><th scope="col">Contrasto</th><th scope="col">Livello</th></tr></thead>
@@ -67,7 +63,6 @@
 
     <section aria-labelledby="t-tipo">
       <h2 id="t-tipo">Tipografia</h2>
-      <p>Space Grotesk per i testi, Space Mono per numeri ed etichette tecniche. Font ospitati nel repo.</p>
       <div class="panel">
         <div class="type-row"><code>--text-4xl · 60 · Medium</code><span style="font-size:var(--text-4xl);font-weight:500;line-height:1.1">The quick brown fox</span></div>
         <div class="type-row"><code>h1 · 30 · Bold</code><span class="h1" style="font-size:var(--text-2xl);font-weight:700">The quick brown fox jumps</span></div>
@@ -79,19 +74,8 @@
       </div>
     </section>
 
-    <section aria-labelledby="t-brand">
-      <h2 id="t-brand">Elementi del brand</h2>
-      <p>Dal sito nope.design: badge del logo, intestazioni di sezione con numero, tag tratteggiato, stella.</p>
-      <div class="panel stack" style="gap:var(--space-6)">
-        <div class="row"><a class="logo-badge" href="https://nope.design">nope.design</a><span class="tag tag--lg tag--dashed">complicato?</span></div>
-        <h3 class="section-head"><span>Servizi</span><span class="section-head-num">03</span></h3>
-        <div class="row"><div class="burst" aria-hidden="true"></div><div class="burst burst--blue" aria-hidden="true"></div><div class="burst burst--pink" aria-hidden="true"></div></div>
-      </div>
-    </section>
-
     <section aria-labelledby="t-bottoni">
       <h2 id="t-bottoni">Bottoni</h2>
-      <p>Forma a pillola, area cliccabile di almeno 44 px. Al passaggio del mouse compare l'ombra offset del kit.</p>
       <div class="panel stack">
         <div class="row">
           <button class="btn"><i data-icon="play"></i> Start</button>
@@ -114,7 +98,6 @@
 
     <section aria-labelledby="t-controlli">
       <h2 id="t-controlli">Controlli</h2>
-      <p>Interruttore, stepper, selettore a segmenti e campo di testo. Tutti utilizzabili da tastiera.</p>
       <div class="panel stack">
         <div class="row" style="gap:var(--space-6)">
           <label class="switch"><input type="checkbox" role="switch" checked><span>Split</span></label>
@@ -153,7 +136,6 @@
 
     <section aria-labelledby="t-card">
       <h2 id="t-card">Card e contenitori</h2>
-      <p>Bordo blu e ombra offset, come le card del kit FigJam. Variante grande con angoli da 32 px, come nel sito.</p>
       <div class="row" style="align-items:stretch;gap:var(--space-5)">
         <div class="card stack" style="flex:1;min-width:220px"><h3>Card</h3><p>The quick brown fox jumps over the lazy dog.</p></div>
         <div class="card card--blue stack" style="flex:1;min-width:220px"><h3>Card blu</h3><p>The quick brown fox jumps over the lazy dog.</p></div>
@@ -163,9 +145,8 @@
 
     <section aria-labelledby="t-blu">
       <h2 id="t-blu">Sezione blu</h2>
-      <p>Con la classe <code>theme-blue</code> tutti i componenti si adattano allo sfondo blu. Il focus da tastiera diventa giallo.</p>
       <div class="panel theme-blue stack" style="gap:var(--space-6);padding:var(--space-6)">
-        <h3 class="section-head"><span>Come funziona</span><span class="section-head-num">01</span></h3>
+        <h3 style="font-size:var(--text-2xl);font-weight:700">The quick brown fox</h3>
         <div class="frame-dashed">
           <span class="frame-dashed-num">02</span>
           <div class="row"><span class="tag tag--lg"><i data-icon="pen"></i> Motion design</span><span class="tag tag--lg"><i data-icon="eye"></i> Research</span></div>
@@ -182,7 +163,6 @@
 
     <section aria-labelledby="t-faq">
       <h2 id="t-faq">Contenuti espandibili</h2>
-      <p>Elemento nativo <code>&lt;details&gt;</code>: si apre con clic, Invio o spazio.</p>
       <div class="panel">
         <details class="accordion"><summary>The quick brown fox?</summary><div>Jumps over the lazy dog.</div></details>
         <details class="accordion"><summary>Pack my box with five dozen liquor jugs?</summary><div>Sphinx of black quartz, judge my vow.</div></details>
@@ -191,7 +171,6 @@
 
     <section aria-labelledby="t-file">
       <h2 id="t-file">Caricamento file</h2>
-      <p>Le immagini restano nel browser: non vengono mai inviate da nessuna parte.</p>
       <label class="dropzone" id="demo-drop">
         <input type="file" multiple accept="image/*">
         <i data-icon="images"></i>
@@ -201,13 +180,12 @@
 
     <section aria-labelledby="t-icone">
       <h2 id="t-icone">Icone</h2>
-      <p>Font Awesome Free (Solid), incluse in <code>shared/icons.js</code>. Uso: <code>&lt;i data-icon="play"&gt;&lt;/i&gt;</code>. Sono decorative: il significato va sempre scritto nel testo o in <code>aria-label</code>.</p>
       <ul class="panel icons-grid" id="icons"></ul>
     </section>
   </main>
 
-  <script src="icons.js?v=20261207d"></script>
-  <script src="nope.js?v=20261207d"></script>
+  <script src="icons.js?v=20261207e"></script>
+  <script src="nope.js?v=20261207e"></script>
   <script>
     var colors = ["blue", "ink", "black", "white", "yellow", "pink", "grey-blue", "grey", "green", "amber", "red", "blue-soft"];
     var styles = getComputedStyle(document.documentElement);
