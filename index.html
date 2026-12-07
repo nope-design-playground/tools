@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nope Tools — by nope.design</title>
   <meta name="description" content="Strumenti semplici e gratuiti per lezioni e workshop di design. Funzionano nel browser, senza raccogliere dati.">
-  <link rel="stylesheet" href="shared/nope.css?v=20261207d">
+  <link rel="stylesheet" href="shared/nope.css?v=20261207e">
   <style>
     .catalog { max-width: 960px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
     .catalog header { margin-bottom: var(--space-7); }
@@ -15,7 +15,8 @@
     .tool-card { display: flex; flex-direction: column; gap: var(--space-3); color: inherit; text-decoration: none; }
     .tool-card .icon { font-size: var(--text-3xl); color: var(--accent); }
     .tool-card h3 { font-size: var(--text-xl); font-weight: 700; }
-    a.tool-card:hover { box-shadow: -8px 8px 0 0 var(--accent); }
+    a.tool-card { transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
+    a.tool-card:active { box-shadow: 0 0 0 0 var(--accent); transform: translate(-4px, 4px); }
     .tool-card.is-soon { box-shadow: none; border-style: dashed; }
     .tool-card .tag { align-self: flex-start; }
     .catalog footer { margin-top: var(--space-8); font-size: var(--text-sm); }
@@ -40,8 +41,8 @@
     </footer>
   </main>
 
-  <script src="shared/icons.js?v=20261207d"></script>
-  <script src="shared/nope.js?v=20261207d"></script>
+  <script src="shared/icons.js?v=20261207e"></script>
+  <script src="shared/nope.js?v=20261207e"></script>
   <script>
     var grid = document.getElementById("tools");
     grid.innerHTML = NOPE_TOOLS.map(function (tool) {

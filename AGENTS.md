@@ -39,13 +39,15 @@ shared/
 
 - Usa **sempre** i token di `shared/nope.css` (`var(--accent)`, `var(--space-4)`, …), mai valori fissi.
 - Usa i componenti esistenti (`.btn`, `.card`, `.tag`, `.switch`, `.stepper`, `.segmented`, `.input`, `.dropzone`, `.display`, `.drawer`,
-  `.logo-badge`, `.section-head`, `.frame-dashed`, `.accordion`, `.checklist`, `.status`, `.burst`) e la sezione `.theme-blue`.
+  `.frame-dashed`, `.accordion`, `.checklist`, `.status`) e la sezione `.theme-blue`.
+  Gli elementi di brand (logo, intestazioni numerate, stella) stanno solo nella libreria Figma, non qui.
   Prima di crearne uno nuovo, controlla `shared/index.html`.
 - Se un componente serve a più tool, aggiungilo in `nope.css` **e** nella vetrina `shared/index.html`.
 - La fonte di verità visiva è la libreria Figma **nope.design – UI Kit**
   (colori e testi corrispondono alla collezione di variabili "Nope"). Se cambi un token, va cambiato anche lì.
 - Colori principali: blu `#001bff`, ink `#282828`, giallo `#eaff00`, sfondo grey-blue `#d5e1e1`.
 - Forme: bottoni a pillola, card con bordo blu 2px e ombra offset piena (`-4px 4px 0`), contenitori grandi con angoli da 32 px, linee tratteggiate.
+- Pulsanti: l'ombra offset è visibile da fermi; premendo il pulsante si sposta sull'ombra, che sparisce (effetto "tasto premuto").
 - Testi di esempio nei componenti: "The quick brown fox jumps over the lazy dog", non testi del corso.
 
 ## Icone
