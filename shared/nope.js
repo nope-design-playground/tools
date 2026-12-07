@@ -7,7 +7,7 @@
 /* Elenco dei tool: alimenta il menu laterale e la pagina catalogo.
    Per aggiungere un tool aggiungi una riga qui. */
 var NOPE_TOOLS = [
-  { id: "timer", name: "Timer", icon: "stopwatch", path: "timer/", soon: true,
+  { id: "timer", name: "Timer", icon: "stopwatch", path: "timer/",
     description: "Timer visivo da proiettare durante le attività. Con lo split divide il tempo in step." },
   { id: "mixer", name: "Mixer", icon: "shuffle", path: "mixer/", soon: true,
     description: "Genera brief di progetto mescolando persone, comportamenti e contesti." },

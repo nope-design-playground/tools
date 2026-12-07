@@ -148,6 +148,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* L'attributo hidden vince sempre sugli stili dei componenti */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -499,7 +502,7 @@ textarea.input { min-height: 120px; padding: var(--space-3) var(--space-4); resi
 .drawer[data-open="true"] { transform: none; visibility: visible; transition-delay: 0s; }
 .drawer-toggle { position: relative; z-index: 21; }
 .drawer-toggle[aria-expanded="true"] { color: var(--color-white); --focus: var(--color-yellow); }
-.drawer .brand-title { margin: var(--space-5) 0; }
+.drawer .brand-title { margin: calc(var(--target-min) + var(--space-5)) 0 var(--space-5); }
 .drawer .brand-title span { color: inherit; opacity: 0.8; }
 .drawer-link {
   display: flex;

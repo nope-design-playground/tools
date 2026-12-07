@@ -1,0 +1,150 @@
+/* Stili specifici del Timer. Tutto il resto arriva da shared/nope.css */
+
+.timer { padding-bottom: var(--space-7); }
+
+.timer-main { min-height: 0; }
+
+.timer-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* Il quadrante occupa più spazio possibile restando quadrato */
+.dial-wrap {
+  position: relative;
+  width: min(100%, 68vh, 760px);
+  aspect-ratio: 1;
+}
+:fullscreen .dial-wrap { width: min(100%, 78vh, 900px); }
+
+.dial {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.dial[aria-disabled="true"] { cursor: default; }
+.dial:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+
+.dial-bg { fill: var(--surface); stroke: var(--color-ink); stroke-width: 4; }
+.dial-tick { stroke: var(--color-ink); stroke-width: 1.5; }
+.dial-tick--major { stroke-width: 3; }
+.dial-number { fill: var(--color-ink); font-family: var(--font-sans); font-size: 30px; font-weight: 700; user-select: none; }
+.dial-arc { fill: none; stroke: var(--color-blue); stroke-width: 60; stroke-linecap: round; }
+.dial-split { stroke: var(--color-white); stroke-width: 4; }
+.dial-handle { fill: var(--color-ink); stroke: var(--color-white); stroke-width: 4; }
+.dial[aria-disabled="true"] .dial-handle { display: none; }
+
+/* Tempo al centro: un campo di testo che sembra un numero grande */
+.dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.time-input {
+  width: 5.2ch;
+  padding: 0;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: clamp(2.5rem, 9vmin, 6.5rem);
+  text-align: center;
+  pointer-events: auto;
+}
+.time-input:hover:not([readonly]) { border-color: var(--color-ink); }
+.time-input:focus { outline: none; border-color: var(--color-blue); box-shadow: var(--shadow-offset); }
+.time-input[readonly] { cursor: default; }
+.time-input.is-long { width: 7.2ch; font-size: clamp(2rem, 7vmin, 5rem); }
+
+.step-label {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2.5vmin, 1.5rem);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Step dello split */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 68vh;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+.step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 11vmin, 120px);
+  aspect-ratio: 1;
+}
+.step > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.step-face { fill: var(--surface); stroke: var(--color-ink); stroke-width: 3; }
+.step-arc { fill: none; stroke: var(--color-blue); stroke-width: 12; stroke-linecap: round; }
+.step-label {
+  position: relative;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.4vmin, 1.5rem);
+  color: var(--color-ink);
+}
+/* Step in corso: numero più grande e cerchio più spesso (non solo colore) */
+.step.is-current .step-face { stroke-width: 6; }
+.step.is-current .step-label { font-size: clamp(1.25rem, 3.2vmin, 2rem); }
+
+/* Comandi */
+.timer-controls { flex-direction: column; align-items: center; gap: var(--space-4); }
+.split-controls { justify-content: center; min-height: var(--target-min); }
+.shortcuts { font-size: var(--text-sm); text-align: center; }
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* Logo fisso in basso a destra */
+.timer-logo {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+
+/* Schermi stretti: gli step vanno sotto il quadrante, in riga */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .timer-stage { flex-direction: column; gap: var(--space-5); }
+  .dial-wrap { width: min(100%, 60vh); }
+  .steps { flex-direction: row; flex-wrap: wrap; justify-content: center; max-height: none; }
+  .step { width: 56px; font-size: var(--text-md); }
+  .timer-logo { position: static; display: flex; width: max-content; margin: 0 var(--space-5) var(--space-5) auto; }
+  .timer { padding-bottom: var(--space-5); }
+}
+
+@media (forced-colors: active) {
+  .dial-arc, .step-arc { stroke: Highlight; forced-color-adjust: none; }
+  .step-face { fill: Canvas; stroke: CanvasText; }
+  .dial-bg { fill: Canvas; stroke: CanvasText; }
+  .dial-tick, .dial-split { stroke: CanvasText; }
+  .dial-number, .dial-handle { fill: CanvasText; }
+}
