@@ -114,21 +114,35 @@ var nope = {
         nopeIcon(tool.icon) + "<span>" + tool.name + "</span></a>";
     });
     drawer.innerHTML = html;
-    document.body.insertBefore(drawer, document.body.firstChild);
+    // Subito dopo il bottone: così con Tab si entra nel menu nell'ordine giusto
+    toggle.insertAdjacentElement("afterend", drawer);
 
     toggle.setAttribute("aria-controls", "nope-drawer");
     toggle.setAttribute("aria-expanded", "false");
 
+    toggle.setAttribute("aria-label", "Apri il menu dei tool");
+
+    function isOpen() { return drawer.getAttribute("data-open") === "true"; }
+
     function setOpen(open) {
       drawer.setAttribute("data-open", String(open));
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Chiudi il menu dei tool" : "Apri il menu dei tool");
       toggle.innerHTML = nopeIcon(open ? "xmark" : "bars");
+      // Accessibilità: aprendo il menu il focus va al primo link
+      if (open) {
+        var first = drawer.querySelector("a");
+        if (first) first.focus();
+      }
     }
-    toggle.addEventListener("click", function () {
-      setOpen(drawer.getAttribute("data-open") !== "true");
-    });
+    toggle.addEventListener("click", function () { setOpen(!isOpen()); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
+      // Esc chiude il menu e riporta il focus sul bottone
+      if (e.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); }
+    });
+    // Se il focus esce dal menu (es. Tab oltre l'ultimo link), il menu si chiude
+    drawer.addEventListener("focusout", function (e) {
+      if (isOpen() && e.relatedTarget && !drawer.contains(e.relatedTarget) && e.relatedTarget !== toggle) setOpen(false);
     });
   }
 };
