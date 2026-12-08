@@ -9,7 +9,8 @@ Autore: Damiano Gui (nope.design). Lingua dei testi: italiano, con inglese dove 
 1. **Nessun backend, nessun dato raccolto.** Tutto gira nel browser.
    - Niente analytics, cookie, CDN, font o script esterni, chiamate `fetch` verso altri domini.
    - File caricati dall'utente (immagini, CSV) si leggono con `FileReader` / `URL.createObjectURL` e restano in memoria.
-   - `localStorage` solo per preferenze, sempre tramite `nope.load()` / `nope.save()`.
+   - `localStorage` solo per preferenze e per i contenuti che l'utente scrive nel tool (es. le categorie del Mixer),
+     sempre tramite `nope.load()` / `nope.save()`. Restano nel browser, mai inviati. Prevedi sempre un "Ripristina".
 2. **Funziona anche offline e da file.** Aprendo `index.html` con doppio clic (`file://`) tutto deve funzionare.
    - Quindi **niente `type="module"`**, niente `import`, niente `fetch` di file locali.
    - Script classici caricati in ordine: `shared/icons.js` → `shared/nope.js` → `app.js` del tool.
