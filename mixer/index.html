@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mixer — Nope Tools</title>
   <meta name="description" content="Genera brief di progetto casuali mescolando categorie come persone, comportamenti e contesti.">
-  <link rel="stylesheet" href="../shared/nope.css?v=20261208">
-  <link rel="stylesheet" href="style.css?v=20261208">
+  <link rel="stylesheet" href="../shared/nope.css?v=20261208b">
+  <link rel="stylesheet" href="style.css?v=20261208b">
 </head>
 <body>
-  <a class="skip-link" href="#shuffle" data-i18n="skip">Vai al mixer</a>
+  <a class="skip-link" href="#generate" data-i18n="skip">Vai al mixer</a>
 
   <div class="tool mixer">
     <header class="tool-header">
       <button class="btn btn--ghost btn--icon drawer-toggle" data-drawer-toggle type="button"><i data-icon="bars"></i></button>
       <h1 class="visually-hidden">Mixer</h1>
       <div class="row">
-        <div class="segmented" role="radiogroup" id="lang" data-i18n-label="language" aria-label="Lingua">
+        <div class="segmented" role="radiogroup" id="lang" aria-label="Lingua">
           <label><input type="radio" name="lang" value="it" checked><span>ITA</span></label>
           <label><input type="radio" name="lang" value="en"><span>EN</span></label>
         </div>
@@ -24,44 +24,45 @@
       </div>
     </header>
 
-    <main class="tool-main mixer-main">
-      <!-- Risultato: una card per categoria -->
-      <section class="mixer-stage" aria-labelledby="result-title">
-        <h2 class="visually-hidden" id="result-title" data-i18n="result">Combinazione</h2>
-        <div class="results" id="results" aria-live="polite"></div>
-        <div class="row mixer-actions">
-          <button class="btn btn--lg" id="shuffle" type="button"><i data-icon="shuffle"></i><span data-i18n="shuffle">Mescola</span></button>
-          <button class="btn btn--lg btn--secondary" id="copy" type="button"><i data-icon="copy"></i><span data-i18n="copy">Copia</span></button>
-        </div>
-        <p class="shortcuts muted hide-fullscreen">
-          <span><kbd data-i18n="space">Spazio</kbd> <span data-i18n="shortcutShuffle">mescola</span></span>
-          <span><kbd>F</kbd> <span data-i18n="shortcutFullscreen">schermo intero</span></span>
-        </p>
-      </section>
+    <main class="mixer-main">
+      <!-- Comandi principali -->
+      <div class="row mixer-toolbar">
+        <button class="btn btn--lg" id="generate" type="button"><i data-icon="shuffle"></i><span data-i18n="generate">Genera combinazione</span></button>
+        <span class="mixer-spacer"></span>
+        <button class="btn btn--sm btn--ghost" id="import" type="button"><i data-icon="upload"></i><span data-i18n="import">Importa CSV</span></button>
+        <button class="btn btn--sm btn--ghost" id="export" type="button"><i data-icon="download"></i><span data-i18n="export">Esporta CSV</span></button>
+        <button class="btn btn--sm btn--ghost" id="restore" type="button"><i data-icon="rotate-left"></i><span data-i18n="restore">Ripristina</span></button>
+        <input type="file" id="file" accept=".csv,text/csv" class="visually-hidden" tabindex="-1" aria-hidden="true">
+      </div>
+      <p class="mixer-status" id="status" role="status"></p>
 
-      <!-- Editor delle categorie -->
-      <details class="editor hide-fullscreen" id="editor">
-        <summary><i data-icon="pen"></i><span data-i18n="edit">Modifica categorie</span></summary>
-        <div class="editor-body">
-          <div class="row editor-toolbar">
-            <button class="btn btn--sm btn--secondary" id="add-category" type="button"><i data-icon="plus"></i><span data-i18n="addCategory">Aggiungi categoria</span></button>
-            <span class="editor-spacer"></span>
-            <button class="btn btn--sm btn--ghost" id="import" type="button"><i data-icon="upload"></i><span data-i18n="import">Importa CSV</span></button>
-            <button class="btn btn--sm btn--ghost" id="export" type="button"><i data-icon="download"></i><span data-i18n="export">Esporta CSV</span></button>
-            <button class="btn btn--sm btn--ghost" id="restore" type="button"><i data-icon="rotate-left"></i><span data-i18n="restore">Ripristina</span></button>
-            <input type="file" id="file" accept=".csv,text/csv" class="visually-hidden" tabindex="-1" aria-hidden="true">
-          </div>
-          <p class="editor-hint muted" data-i18n="hint">Un elemento per riga. Nel CSV ogni colonna è una categoria e la prima riga contiene i nomi.</p>
-          <p class="editor-status" id="status" role="status"></p>
-          <div class="categories" id="categories"></div>
-        </div>
-      </details>
+      <!-- Categorie: una colonna ciascuna, l'ultima serve ad aggiungerne un'altra -->
+      <h2 class="visually-hidden" data-i18n="categoriesTitle">Categorie</h2>
+      <div class="categories" id="categories"></div>
+
+      <p class="shortcuts muted">
+        <span><kbd data-i18n="space">Spazio</kbd> <span data-i18n="shortcutGenerate">genera combinazione</span></span>
+        <span><kbd>F</kbd> <span data-i18n="shortcutFullscreen">schermo intero</span></span>
+      </p>
     </main>
   </div>
 
-  <script src="../shared/icons.js?v=20261208"></script>
-  <script src="../shared/nope.js?v=20261208"></script>
-  <script src="data.js?v=20261208"></script>
-  <script src="app.js?v=20261208"></script>
+  <!-- Finestra con la combinazione estratta -->
+  <dialog class="result-dialog" id="dialog" aria-labelledby="dialog-title">
+    <div class="result-dialog-head">
+      <h2 id="dialog-title" data-i18n="result">Combinazione</h2>
+      <button class="btn btn--ghost btn--icon" id="close" type="button" aria-label="Chiudi"><i data-icon="xmark"></i></button>
+    </div>
+    <div class="results" id="results" aria-live="polite"></div>
+    <div class="row result-actions">
+      <button class="btn btn--lg" id="again" type="button"><i data-icon="shuffle"></i><span data-i18n="again">Genera nuova</span></button>
+      <button class="btn btn--lg btn--secondary" id="copy" type="button"><i data-icon="copy"></i><span data-i18n="copy">Copia</span></button>
+    </div>
+  </dialog>
+
+  <script src="../shared/icons.js?v=20261208b"></script>
+  <script src="../shared/nope.js?v=20261208b"></script>
+  <script src="data.js?v=20261208b"></script>
+  <script src="app.js?v=20261208b"></script>
 </body>
 </html>
