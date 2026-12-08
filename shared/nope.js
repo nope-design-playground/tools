@@ -9,7 +9,7 @@
 var NOPE_TOOLS = [
   { id: "timer", name: "Timer", icon: "stopwatch", path: "timer/",
     description: "Timer visivo da proiettare durante le attività. Con lo split divide il tempo in step." },
-  { id: "mixer", name: "Mixer", icon: "shuffle", path: "mixer/", soon: true,
+  { id: "mixer", name: "Mixer", icon: "shuffle", path: "mixer/",
     description: "Genera brief di progetto mescolando persone, comportamenti e contesti." },
   { id: "quiz", name: "Quiz", icon: "circle-question", path: "quiz/", soon: true,
     description: "Carica le tue immagini e trasformale in un quiz a scelta multipla." }

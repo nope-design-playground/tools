@@ -112,18 +112,6 @@
 .timer-controls { flex-direction: column; align-items: center; gap: var(--space-4); }
 .split-controls { justify-content: center; min-height: var(--target-min); }
 .split-controls .stepper[hidden] { display: none; }
-.shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-4); font-size: var(--text-sm); line-height: 1.9; text-align: center; }
-.shortcuts span { white-space: nowrap; }
-kbd {
-  display: inline-block;
-  min-width: 1.6em;
-  padding: 0 0.35em;
-  border: 1.5px solid currentColor;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  text-align: center;
-}
 
 /* Schermi stretti: gli step vanno sotto il quadrante, in riga */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {

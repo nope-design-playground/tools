@@ -620,6 +620,22 @@ textarea.input { min-height: 120px; padding: var(--space-3) var(--space-4); resi
 .status-dot--warning { background: var(--warning); }
 .status-dot--danger { background: var(--danger); }
 
+/* --- Scorciatoie da tastiera ---
+   <p class="shortcuts"><span><kbd>Spazio</kbd> avvia</span> …</p> */
+.shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-4); font-size: var(--text-sm); line-height: 1.9; }
+.shortcuts > span { white-space: nowrap; }
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+
 /* 6. UTILITY ------------------------------------------------------------- */
 
 .mono { font-family: var(--font-mono); }
