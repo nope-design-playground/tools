@@ -85,7 +85,9 @@ Obiettivo: **WCAG 2.2 livello AA come minimo, AAA dove possibile.** Un tool che 
 - **Zoom e testo**: unità `rem`, layout che regge zoom al 200% e schermi da 320 px.
 - **Alto contrasto**: verifica in modalità colori forzati (`forced-colors`).
 - **Suoni**: mai come unico avviso; sempre accompagnati da un segnale visivo.
-- **Lingua**: testi chiari e brevi; se il tool è bilingue, aggiorna anche `lang`.
+- **Lingua**: testi chiari e brevi. Ogni tool ha lo switch ITA/EN: testi in un oggetto `TEXT = { it: {…}, en: {…} }`,
+  `data-i18n` / `data-i18n-aria` nell'HTML, poi `nope.applyTexts(TEXT)`. La lingua scelta (`nope.lang`)
+  vale per tutti i tool e aggiorna `lang` sulla pagina.
 
 **Verifica prima di ogni PR**: audit automatico con axe-core (0 violazioni, regole WCAG 2.2 AA + AAA),
 prova da sola tastiera, zoom 200%, schermo stretto, screen reader (VoiceOver o NVDA) sulle azioni principali.

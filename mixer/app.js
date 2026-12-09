@@ -13,10 +13,10 @@ var MAX_CATEGORIES = 6;
 var TEXT = {
   it: {
     skip: "Vai al mixer", language: "Lingua", result: "Combinazione", categoriesTitle: "Categorie",
-    generate: "Genera combinazione", again: "Genera nuova", copy: "Copia", copied: "Copiato!", close: "Chiudi",
+    generate: "Genera combinazione", again: "Ri-genera", copy: "Copia", copied: "Copiato!", close: "Chiudi",
     space: "Spazio", shortcutGenerate: "genera combinazione", shortcutFullscreen: "schermo intero",
     addCategory: "Aggiungi categoria",
-    import: "Importa CSV", export: "Esporta CSV", restore: "Ripristina",
+    import: "Importa", export: "Esporta", restore: "Ripristina",
     categoryName: "Nome della categoria", items: "Elementi, uno per riga",
     removeCategory: "Elimina categoria", newCategory: "Nuova categoria",
     empty: "—",
@@ -29,10 +29,10 @@ var TEXT = {
   },
   en: {
     skip: "Skip to the mixer", language: "Language", result: "Combination", categoriesTitle: "Categories",
-    generate: "Generate combination", again: "Generate new", copy: "Copy", copied: "Copied!", close: "Close",
+    generate: "Generate combination", again: "Re-generate", copy: "Copy", copied: "Copied!", close: "Close",
     space: "Space", shortcutGenerate: "generate combination", shortcutFullscreen: "full screen",
     addCategory: "Add category",
-    import: "Import CSV", export: "Export CSV", restore: "Reset",
+    import: "Import", export: "Export", restore: "Reset",
     categoryName: "Category name", items: "Items, one per line",
     removeCategory: "Delete category", newCategory: "New category",
     empty: "—",
@@ -48,7 +48,7 @@ var TEXT = {
 /* --- Stato --------------------------------------------------------------- */
 
 var state = {
-  lang: nope.load("mixer.lang", "it"),
+  lang: nope.load("lang", nope.load("mixer.lang", "it")),
   // Una copia dei dati per lingua: le modifiche in ITA non toccano EN
   data: nope.load("mixer.data", null) || copy(MIXER_DEFAULTS),
   result: []   // elemento estratto per ogni categoria
@@ -90,7 +90,6 @@ function draw() {
 
 function renderResults() {
   el.results.innerHTML = "";
-  el.results.style.setProperty("--columns", Math.min(categories().length, 4));
   categories().forEach(function (cat, i) {
     var card = document.createElement("article");
     card.className = "card result";
@@ -351,7 +350,7 @@ function applyLanguage() {
 
 el.lang.addEventListener("change", function (e) {
   state.lang = e.target.value;
-  nope.save("mixer.lang", state.lang);
+  nope.setLang(state.lang);
   setStatus("");
   applyLanguage();
   renderEditor();

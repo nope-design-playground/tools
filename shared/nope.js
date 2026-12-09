@@ -82,6 +82,30 @@ var nope = {
     } catch (e) { /* audio non disponibile */ }
   },
 
+  /* --- Lingua (italiano / inglese), condivisa da tutti i tool ---------- */
+  /* Nell'HTML: data-i18n="chiave" per il testo, data-i18n-aria="chiave" per aria-label.
+     texts = { it: { chiave: "…" }, en: { chiave: "…" } } */
+  lang: (function () {
+    try { return JSON.parse(localStorage.getItem("nope:lang")) || "it"; } catch (e) { return "it"; }
+  })(),
+  setLang: function (lang) {
+    nope.lang = lang;
+    nope.save("lang", lang);
+    document.documentElement.lang = lang;
+  },
+  applyTexts: function (texts) {
+    var dict = texts[nope.lang];
+    document.documentElement.lang = nope.lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+      var key = node.getAttribute("data-i18n");
+      if (dict[key] !== undefined) node.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      var key = node.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) node.setAttribute("aria-label", dict[key]);
+    });
+  },
+
   /* --- Formattazione tempo: 125 secondi → "2:05" ---------------------- */
   formatTime: function (totalSeconds) {
     var s = Math.max(0, Math.ceil(totalSeconds));
@@ -114,7 +138,7 @@ var nope = {
         nopeIcon(tool.icon) +
         '<span class="drawer-link-name">' + tool.name + "</span>" +
         // Il tool aperto lo dice a parole, gli altri hanno la freccia
-        (current ? '<span class="drawer-link-end mono">aperto</span>'
+        (current ? '<span class="drawer-link-end mono">' + (nope.lang === "en" ? "open" : "aperto") + "</span>"
                  : '<span class="drawer-link-end">' + nopeIcon("arrow-right") + "</span>") +
         "</a></li>";
     });
@@ -127,14 +151,17 @@ var nope = {
     toggle.setAttribute("aria-controls", "nope-drawer");
     toggle.setAttribute("aria-expanded", "false");
 
-    toggle.setAttribute("aria-label", "Apri il menu dei tool");
+    var labels = nope.lang === "en"
+      ? { open: "Open the tools menu", close: "Close the tools menu" }
+      : { open: "Apri il menu dei tool", close: "Chiudi il menu dei tool" };
+    toggle.setAttribute("aria-label", labels.open);
 
     function isOpen() { return drawer.getAttribute("data-open") === "true"; }
 
     function setOpen(open) {
       drawer.setAttribute("data-open", String(open));
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Chiudi il menu dei tool" : "Apri il menu dei tool");
+      toggle.setAttribute("aria-label", open ? labels.close : labels.open);
       toggle.innerHTML = nopeIcon(open ? "xmark" : "bars");
       // Accessibilità: aprendo il menu il focus va al primo link
       if (open) {

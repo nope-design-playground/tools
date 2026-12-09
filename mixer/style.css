@@ -50,7 +50,7 @@
 
 /* Finestra del risultato */
 .result-dialog {
-  width: min(1200px, calc(100vw - 2 * var(--space-5)));
+  width: min(760px, calc(100vw - 2 * var(--space-5)));
   max-height: calc(100dvh - 2 * var(--space-5));
   padding: var(--space-6);
   border: var(--border-width) solid var(--color-ink);
@@ -63,12 +63,11 @@
 .result-dialog-head h2 { font-size: var(--text-2xl); }
 
 .results {
-  --columns: 4;
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
 }
-.result { display: flex; flex-direction: column; gap: var(--space-3); min-height: 180px; padding: var(--space-5); }
+.result { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-5); }
 .result-label {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -78,20 +77,23 @@
   color: var(--color-blue);
 }
 .result-value {
-  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
-.result-actions { justify-content: center; margin-top: var(--space-6); }
+.result-actions { justify-content: center; flex-wrap: nowrap; margin-top: var(--space-5); }
 
-@media (max-width: 900px) {
-  .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 600px) {
-  .results { grid-template-columns: 1fr; }
-  .result { min-height: 0; }
   .result-dialog { padding: var(--space-5); }
+  .result-value { font-size: var(--text-lg); }
+  /* Due bottoni affiancati anche su telefono */
+  .result-actions .btn { flex: 1; min-height: 48px; padding: 0 var(--space-3); font-size: var(--text-md); }
   .mixer-spacer { display: none; }
   .mixer-toolbar #generate { width: 100%; }
+  /* Importa / Esporta / Ripristina su una sola riga */
+  .mixer-toolbar { gap: var(--space-1); }
+  .mixer-toolbar .btn--sm { padding: 0 var(--space-2); gap: var(--space-1); white-space: nowrap; }
+  /* Su schermi stretti "CSV" si sottintende: le icone di import/export bastano */
+  .csv-suffix { display: none; }
 }
