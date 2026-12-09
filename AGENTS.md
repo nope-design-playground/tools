@@ -51,6 +51,19 @@ shared/
 - Pulsanti: l'ombra offset è visibile da fermi; premendo il pulsante si sposta sull'ombra, che sparisce (effetto "tasto premuto").
 - Testi di esempio nei componenti: "The quick brown fox jumps over the lazy dog", non testi del corso.
 
+## Figma e web sempre allineati
+
+File Figma: **Nope Design System** — https://www.figma.com/design/RpBZS1Sjb4sMYjg2A1VgIi/Nope-Design-System
+
+- Pagina **Web UI Kit**: libreria dei componenti, nello stesso ordine di `shared/index.html`.
+  Variabili nella collezione **Nope Web** (code syntax = nome CSS, es. `var(--color-blue)`), stili `Web/…`.
+- Pagina **Tools**: componenti dei singoli tool (Timer dial, Mini dial, Tool card, Result card, Category column/add)
+  e le schermate di catalogo, timer e mixer, desktop e telefono, costruite solo con istanze della libreria.
+- Ogni modifica all'interfaccia va fatta **in entrambi**: se cambi il codice aggiorna Figma, e viceversa.
+  Quando le modifiche partono da Figma: leggi variabili, componenti e schermate coinvolte, riportale nel codice
+  e nella stessa PR scrivi cosa è cambiato. Se Figma e codice non coincidono, chiedi quale vale.
+- In Figma le icone usano Font Awesome 6 **Pro** (uso interno); nel repo vanno le stesse icone in versione **Free**.
+
 ## Icone
 
 - Solo **Font Awesome Free** (stile Solid). **Mai icone Pro** in questo repo: la licenza Pro non permette di ridistribuirle.
