@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mixer — Nope Tools</title>
   <meta name="description" content="Genera brief di progetto casuali mescolando categorie come persone, comportamenti e contesti.">
-  <link rel="stylesheet" href="../shared/nope.css?v=20261208b">
-  <link rel="stylesheet" href="style.css?v=20261208b">
+  <link rel="stylesheet" href="../shared/nope.css?v=20261209">
+  <link rel="stylesheet" href="style.css?v=20261209">
 </head>
 <body>
   <a class="skip-link" href="#generate" data-i18n="skip">Vai al mixer</a>
@@ -29,8 +29,8 @@
       <div class="row mixer-toolbar">
         <button class="btn btn--lg" id="generate" type="button"><i data-icon="shuffle"></i><span data-i18n="generate">Genera combinazione</span></button>
         <span class="mixer-spacer"></span>
-        <button class="btn btn--sm btn--ghost" id="import" type="button"><i data-icon="upload"></i><span data-i18n="import">Importa CSV</span></button>
-        <button class="btn btn--sm btn--ghost" id="export" type="button"><i data-icon="download"></i><span data-i18n="export">Esporta CSV</span></button>
+        <button class="btn btn--sm btn--ghost" id="import" type="button"><i data-icon="upload"></i><span><span data-i18n="import">Importa</span><span class="csv-suffix"> CSV</span></span></button>
+        <button class="btn btn--sm btn--ghost" id="export" type="button"><i data-icon="download"></i><span><span data-i18n="export">Esporta</span><span class="csv-suffix"> CSV</span></span></button>
         <button class="btn btn--sm btn--ghost" id="restore" type="button"><i data-icon="rotate-left"></i><span data-i18n="restore">Ripristina</span></button>
         <input type="file" id="file" accept=".csv,text/csv" class="visually-hidden" tabindex="-1" aria-hidden="true">
       </div>
@@ -55,14 +55,14 @@
     </div>
     <div class="results" id="results" aria-live="polite"></div>
     <div class="row result-actions">
-      <button class="btn btn--lg" id="again" type="button"><i data-icon="shuffle"></i><span data-i18n="again">Genera nuova</span></button>
+      <button class="btn btn--lg" id="again" type="button"><i data-icon="shuffle"></i><span data-i18n="again">Ri-genera</span></button>
       <button class="btn btn--lg btn--secondary" id="copy" type="button"><i data-icon="copy"></i><span data-i18n="copy">Copia</span></button>
     </div>
   </dialog>
 
-  <script src="../shared/icons.js?v=20261208b"></script>
-  <script src="../shared/nope.js?v=20261208b"></script>
-  <script src="data.js?v=20261208b"></script>
-  <script src="app.js?v=20261208b"></script>
+  <script src="../shared/icons.js?v=20261209"></script>
+  <script src="../shared/nope.js?v=20261209"></script>
+  <script src="data.js?v=20261209"></script>
+  <script src="app.js?v=20261209"></script>
 </body>
 </html>

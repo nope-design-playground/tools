@@ -11,6 +11,41 @@ var MAX_STEPS = 10;     // numero massimo di step nello split
 var CENTER = 300;       // centro del quadrante (coordinate SVG)
 var ARC_RADIUS = 220;   // raggio dell'arco blu
 
+/* --- Testi dell'interfaccia (italiano e inglese) ------------------------ */
+
+var TEXT = {
+  it: {
+    skip: "Vai al timer", language: "Lingua", duration: "Durata del timer",
+    timeLabel: "Tempo, in minuti e secondi", steps: "Step", stepCount: "Numero di step",
+    fewerSteps: "Meno step", moreSteps: "Più step",
+    start: "Start", pause: "Pausa", resume: "Riprendi", restart: "Ricomincia", reset: "Reset",
+    space: "Spazio", scStart: "avvia/pausa", scReset: "reset", scFullscreen: "schermo intero",
+    scMinutes: "aumenta/diminuisci minuti",
+    fullscreen: "Schermo intero", exitFullscreen: "Esci dallo schermo intero",
+    timeUp: "Tempo scaduto!", stepOf: "Step {a} di {b}", stepDone: ", completato", stepCurrent: ", in corso",
+    started: "Timer avviato: {a}", paused: "In pausa, mancano {a}", resetDone: "Timer azzerato: {a}",
+    remaining: "Mancano {a}",
+    minute: "minuto", minutes: "minuti", second: "secondo", seconds: "secondi", and: " e "
+  },
+  en: {
+    skip: "Skip to the timer", language: "Language", duration: "Timer duration",
+    timeLabel: "Time, in minutes and seconds", steps: "Steps", stepCount: "Number of steps",
+    fewerSteps: "Fewer steps", moreSteps: "More steps",
+    start: "Start", pause: "Pause", resume: "Resume", restart: "Restart", reset: "Reset",
+    space: "Space", scStart: "start/pause", scReset: "reset", scFullscreen: "full screen",
+    scMinutes: "increase/decrease minutes",
+    fullscreen: "Full screen", exitFullscreen: "Exit full screen",
+    timeUp: "Time's up!", stepOf: "Step {a} of {b}", stepDone: ", done", stepCurrent: ", in progress",
+    started: "Timer started: {a}", paused: "Paused, {a} left", resetDone: "Timer reset: {a}",
+    remaining: "{a} left",
+    minute: "minute", minutes: "minutes", second: "second", seconds: "seconds", and: " and "
+  }
+};
+
+function t(key, a, b) {
+  return TEXT[nope.lang][key].replace("{a}", a).replace("{b}", b);
+}
+
 /* --- Stato --------------------------------------------------------------- */
 
 var state = {
@@ -127,7 +162,7 @@ function render() {
   // Valori per gli screen reader
   var minutes = Math.round(state.totalSeconds / 60);
   el.dial.setAttribute("aria-valuenow", minutes);
-  el.dial.setAttribute("aria-valuetext", minutes + (minutes === 1 ? " minuto" : " minuti"));
+  el.dial.setAttribute("aria-valuetext", minutes + " " + (minutes === 1 ? t("minute") : t("minutes")));
 
   renderSplit();
 }
@@ -142,7 +177,7 @@ function renderSplit() {
 
   // Etichetta sotto il tempo: "Tempo scaduto!" oppure lo step in corso
   el.stepLabel.hidden = !(state.split || state.done);
-  if (state.done) el.stepLabel.textContent = "Tempo scaduto!";
+  if (state.done) el.stepLabel.textContent = t("timeUp");
 
   // Linee bianche sull'arco nei punti di passaggio tra uno step e l'altro
   el.splits.innerHTML = "";
@@ -177,11 +212,11 @@ function renderSplit() {
     var arc = item.querySelector(".step-arc");
     arc.setAttribute("d", arcPath((1 - progress) * 360, 36, 50));
     item.querySelector(".step-label").innerHTML = isDone ? nopeIcon("check") : String(i + 1);
-    item.setAttribute("aria-label", "Step " + (i + 1) + (isDone ? ", completato" : isCurrent ? ", in corso" : ""));
+    item.setAttribute("aria-label", t("steps") + " " + (i + 1) + (isDone ? t("stepDone") : isCurrent ? t("stepCurrent") : ""));
     if (isCurrent) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
   }
 
-  if (!state.done) el.stepLabel.textContent = "Step " + current + " di " + state.steps;
+  if (!state.done) el.stepLabel.textContent = t("stepOf", current, state.steps);
 }
 
 function buildSteps() {
@@ -212,7 +247,7 @@ function start() {
   nope.keepAwake(true);
   nope.beep(1, 600);
   setControls();
-  announce("Timer avviato: " + spokenTime(state.remaining));
+  announce(t("started", spokenTime(state.remaining)));
 }
 
 function pause() {
@@ -220,7 +255,7 @@ function pause() {
   clearInterval(tick);
   nope.keepAwake(false);
   setControls();
-  announce("In pausa, mancano " + spokenTime(state.remaining));
+  announce(t("paused", spokenTime(state.remaining)));
 }
 
 function reset() {
@@ -232,7 +267,7 @@ function reset() {
   state.remaining = state.totalSeconds;
   setControls();
   render();
-  announce("Timer azzerato: " + spokenTime(state.totalSeconds));
+  announce(t("resetDone", spokenTime(state.totalSeconds)));
 }
 
 function finish() {
@@ -245,7 +280,7 @@ function finish() {
   setControls();
   render();
   nope.beep(6, 800);
-  announce("Tempo scaduto");
+  announce(t("timeUp"));
 }
 
 // Chiamata più volte al secondo mentre il timer gira.
@@ -263,13 +298,13 @@ function update() {
     if (step !== state.lastStep) {
       state.lastStep = step;
       nope.beep(2, 700);
-      announce("Step " + step + " di " + state.steps);
+      announce(t("stepOf", step, state.steps));
     }
   }
 
   // Annunci per screen reader: a ogni minuto pieno e a 10 secondi dalla fine
   if (now !== before && (now % 60 === 0 || now === 10)) {
-    announce("Mancano " + spokenTime(now));
+    announce(t("remaining", spokenTime(now)));
   }
 
   render();
@@ -281,7 +316,7 @@ function currentStep() {
 }
 
 function setControls() {
-  var label = state.running ? "Pausa" : state.done ? "Ricomincia" : (state.remaining < state.totalSeconds ? "Riprendi" : "Start");
+  var label = t(state.running ? "pause" : state.done ? "restart" : (state.remaining < state.totalSeconds ? "resume" : "start"));
   el.start.innerHTML = nopeIcon(state.running ? "pause" : state.done ? "rotate-left" : "play") + "<span>" + label + "</span>";
   el.time.readOnly = state.running;
   el.dial.setAttribute("aria-disabled", String(state.running));
@@ -396,7 +431,7 @@ el.fullscreen.addEventListener("click", nope.toggleFullscreen);
 document.addEventListener("fullscreenchange", function () {
   var on = !!document.fullscreenElement;
   el.fullscreen.innerHTML = nopeIcon(on ? "compress" : "expand");
-  el.fullscreen.setAttribute("aria-label", on ? "Esci dallo schermo intero" : "Schermo intero");
+  el.fullscreen.setAttribute("aria-label", on ? t("exitFullscreen") : t("fullscreen"));
 });
 
 document.addEventListener("keydown", function (e) {
@@ -413,11 +448,11 @@ document.addEventListener("keydown", function (e) {
 function spokenTime(seconds) {
   seconds = Math.ceil(seconds);
   var m = Math.floor(seconds / 60);
-  var s = seconds % 60;
+  var sec = seconds % 60;
   var parts = [];
-  if (m) parts.push(m + (m === 1 ? " minuto" : " minuti"));
-  if (s) parts.push(s + (s === 1 ? " secondo" : " secondi"));
-  return parts.join(" e ") || "0 secondi";
+  if (m) parts.push(m + " " + (m === 1 ? t("minute") : t("minutes")));
+  if (sec) parts.push(sec + " " + (sec === 1 ? t("second") : t("seconds")));
+  return parts.join(t("and")) || "0 " + t("seconds");
 }
 
 function announce(text) {
@@ -427,7 +462,23 @@ function announce(text) {
 
 /* --- Avvio ------------------------------------------------------------- */
 
+/* --- Lingua --------------------------------------------------------------- */
+
+var langSwitch = document.getElementById("lang");
+
+function applyLanguage() {
+  nope.applyTexts(TEXT);
+  langSwitch.querySelector('input[value="' + nope.lang + '"]').checked = true;
+  el.fullscreen.setAttribute("aria-label", document.fullscreenElement ? t("exitFullscreen") : t("fullscreen"));
+  setControls();
+  render();
+}
+
+langSwitch.addEventListener("change", function (e) {
+  nope.setLang(e.target.value);
+  applyLanguage();
+});
+
 drawFace();
 nope.initDrawer("timer");
-setControls();
-render();
+applyLanguage();
