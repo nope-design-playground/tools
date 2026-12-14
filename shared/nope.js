@@ -8,11 +8,20 @@
    Per aggiungere un tool aggiungi una riga qui. */
 var NOPE_TOOLS = [
   { id: "timer", name: "Timer", icon: "stopwatch", path: "timer/",
-    description: "Timer visivo da proiettare durante le attività. Con lo split divide il tempo in step." },
+    description: {
+      it: "Timer visivo ispirato al <strong>Time Timer</strong> di Jan Rogers, con l’aggiunta della funzione <strong>split</strong> per suddividere il tempo in frazioni.",
+      en: "Visual timer inspired by Jan Rogers’ <strong>Time Timer</strong>, with an added <strong>split</strong> feature to divide time into equal parts."
+    } },
   { id: "mixer", name: "Mixer", icon: "shuffle", path: "mixer/",
-    description: "Genera brief di progetto mescolando persone, comportamenti e contesti." },
+    description: {
+      it: "Generatore casuale di <strong>combinazioni</strong>, ad esempio per creare <strong>sfide progettuali</strong> mescolando persone, comportamenti e contesti.",
+      en: "Random <strong>combination</strong> generator, for example to create <strong>design challenges</strong> by mixing people, behaviours and contexts."
+    } },
   { id: "quiz", name: "Quiz", icon: "circle-question", path: "quiz/", soon: true,
-    description: "Carica le tue immagini e trasformale in un quiz a scelta multipla." }
+    description: {
+      it: "Generatore di quiz in base a coppie immagine/testo, ad esempio per imparare nomi di persone, o per ripassare concetti.",
+      en: "Quiz generator based on image/text pairs, for example to learn people’s names or review concepts."
+    } }
 ];
 /* soon: true = in arrivo. Il tool compare nel catalogo ma non è ancora cliccabile.
    Toglilo quando la cartella del tool è pronta. */
