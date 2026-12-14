@@ -208,9 +208,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--bg);
   color: var(--text);
 }
+/* Selettore a segmenti su blu: resta grigio con la scelta in blu */
+.theme-blue .segmented { color: var(--color-ink); }
+.theme-blue .segmented input:checked + span { background: var(--color-blue); color: var(--color-white); }
+/* Griglia tratteggiata di sfondo (decorativa), come nella grafica nope.design */
+.bg-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='93' height='93'%3E%3Cpath d='M0 0.25H93M0.25 0V93' stroke='white' stroke-width='0.5' stroke-dasharray='2 4' fill='none'/%3E%3C/svg%3E");
+  background-position: -11px -1px;
+}
 /* Elementi bianchi su blu: testo blu */
 .theme-blue .tag:not(.tag--dashed):not(.tag--yellow):not(.tag--dark) { background: var(--color-white); border-color: var(--color-white); color: var(--color-blue); }
 .theme-blue .tag--dashed { color: var(--color-white); border-color: var(--color-white); }
+/* Dentro una card bianca il tag torna blu */
+.theme-blue .card:not(.card--blue) .tag:not(.tag--dashed):not(.tag--yellow):not(.tag--dark) { border-color: var(--color-blue); }
 .theme-blue .btn--secondary { --btn-fg: var(--color-blue); --btn-border: var(--color-white); }
 /* Dentro una superficie bianca torna lo schema normale */
 .theme-blue .card:not(.card--blue),
@@ -539,9 +549,13 @@ textarea.input { min-height: 120px; padding: var(--space-3) var(--space-4); resi
 .drawer-link:focus-visible { outline-color: var(--color-yellow); }
 
 /* Logo in fondo al pannello, bianco e centrato */
-.drawer-logo {
-  align-self: center;
-  margin-top: auto;
+.drawer-logo { align-self: center; margin-top: auto; }
+
+/* Logo "nope.design" a pillola, bianco: si usa su sfondo blu (menu, catalogo) */
+.drawer-logo, .logo-pill {
+  font-family: var(--font-sans);
+  display: inline-flex;
+  align-items: center;
   padding: var(--space-2) var(--space-4);
   border: 1.5px solid var(--color-white);
   border-radius: var(--radius-pill);
@@ -550,7 +564,7 @@ textarea.input { min-height: 120px; padding: var(--space-3) var(--space-4); resi
   font-weight: 700;
   text-decoration: none;
 }
-.drawer-logo:hover { background: var(--color-white); color: var(--color-blue); }
+.drawer-logo:hover, .logo-pill:hover { background: var(--color-white); color: var(--color-blue); }
 
 
 /* --- Contenitore tratteggiato con numero (passaggi, step) ---

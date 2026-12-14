@@ -3,57 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nope Tools — by nope.design</title>
-  <meta name="description" content="Strumenti semplici e gratuiti per lezioni e workshop di design. Funzionano nel browser, senza raccogliere dati.">
-  <link rel="stylesheet" href="shared/nope.css?v=20261209">
+  <title>nope tools — by nope.design</title>
+  <meta name="description" content="Strumenti digitali gratuiti e open source per attività di Design Thinking, workshop e lezioni. Funzionano nel browser, senza raccogliere dati.">
+  <link rel="stylesheet" href="shared/nope.css?v=20261214">
   <style>
-    .catalog { max-width: 960px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
-    .catalog header { margin-bottom: var(--space-7); }
-    .catalog h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 1; letter-spacing: -0.02em; }
-    .catalog header p { margin-top: var(--space-4); max-width: 40ch; font-size: var(--text-lg); }
-    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5); }
-    .tool-card { display: flex; flex-direction: column; gap: var(--space-3); color: inherit; text-decoration: none; }
-    .tool-card .icon { font-size: var(--text-3xl); color: var(--accent); }
-    .tool-card h3 { font-size: var(--text-xl); font-weight: 700; }
-    a.tool-card { transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
-    a.tool-card:active { box-shadow: 0 0 0 0 var(--accent); transform: translate(-4px, 4px); }
-    .tool-card.is-soon { box-shadow: none; border-style: dashed; }
-    .tool-card .tag { align-self: flex-start; }
-    .catalog footer { margin-top: var(--space-8); font-size: var(--text-sm); }
-    .catalog footer p + p { margin-top: var(--space-2); }
+    /* Stili solo per il catalogo */
+    .catalog-page { min-height: 100vh; min-height: 100dvh; }
+    .catalog-top { padding: var(--space-5); }
+    .catalog { max-width: 960px; margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-8); }
+    .catalog-head { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-7); }
+    .catalog-title {
+      font-size: clamp(3.5rem, 12.5vw, 11.5rem);
+      white-space: nowrap;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      /* la "n" ha un piccolo margine interno: la sposto a sinistra per allinearla al "by" */
+      margin-left: -0.065em;
+    }
+    .catalog-by { margin-top: var(--space-3); display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); }
+    .catalog-intro { font-size: var(--text-lg); max-width: 60ch; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+    .tool-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); height: 100%; }
+    .tool-card > .icon { font-size: var(--text-3xl); color: var(--color-blue); }
+    .tool-card h3 { font-size: var(--text-xl); font-weight: 700; line-height: 1.3; }
+    .tool-card p { flex: 1; font-size: var(--text-sm); }
+    /* Su blu l'ombra blu delle card non si vede: come in Figma, niente ombra */
+    .theme-blue .tool-card { box-shadow: none; }
+    .tool-card.is-soon { border-style: dashed; }
+    .catalog-foot { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-7); font-size: var(--text-sm); }
   </style>
 </head>
-<body>
-  <a class="skip-link" href="#tools">Vai ai tool</a>
+<body class="theme-blue bg-grid catalog-page">
+  <a class="skip-link" href="#tools" data-i18n="skip">Vai ai tool</a>
+
+  <header class="tool-header catalog-top">
+    <button class="btn btn--ghost btn--icon drawer-toggle" data-drawer-toggle type="button"><i data-icon="bars"></i></button>
+    <div class="row">
+      <div class="segmented" role="radiogroup" id="lang" data-i18n-aria="language" aria-label="Lingua">
+        <label><input type="radio" name="lang" value="it" checked><span>ITA</span></label>
+        <label><input type="radio" name="lang" value="en"><span>EN</span></label>
+      </div>
+      <button class="btn btn--ghost btn--icon" id="fullscreen" type="button" data-i18n-aria="fullscreen" aria-label="Schermo intero"><i data-icon="expand"></i></button>
+    </div>
+  </header>
+
   <main class="catalog">
-    <header>
-      <h1>Nope Tools</h1>
-      <p class="mono muted">by nope.design</p>
-      <p>Strumenti semplici per lezioni e workshop di design. Funzionano nel browser: nessun account, nessun dato raccolto.</p>
-    </header>
+    <div class="catalog-head">
+      <div>
+        <h1 class="catalog-title">nope tools</h1>
+        <p class="catalog-by"><span>by</span> <a class="logo-pill" href="https://nope.design">nope.design</a></p>
+      </div>
+      <p class="catalog-intro">
+        <span data-i18n="intro1">Un set di strumenti digitali per attività di Design Thinking, workshop, lezioni.</span><br>
+        <span data-i18n="intro2">Tutti gli strumenti sono gratuiti e open-source.</span>
+      </p>
+    </div>
 
-    <h2 class="visually-hidden">Tool disponibili</h2>
-    <div class="tools-grid" id="tools" tabindex="-1"></div>
+    <h2 class="visually-hidden" data-i18n="toolsTitle">Strumenti</h2>
+    <ul class="tools-grid" id="tools" tabindex="-1"></ul>
 
-    <footer class="muted">
-      <p>Tutto avviene sul tuo dispositivo: nessun server, nessun cookie, nessun tracciamento. Alcune preferenze (per esempio l'ultimo tempo impostato) restano salvate solo nel tuo browser.</p>
-      <p>Open source su <a href="https://github.com/nope-design-playground/tools">GitHub</a> · Codice MIT · <a href="shared/index.html">Design system</a></p>
+    <footer class="catalog-foot">
+      <p data-i18n="privacy">I tool sono sviluppati in html/css/javascript statici. Tutto avviene in locale: nessun server, nessun cookie, nessun tracciamento.</p>
+      <p><a href="https://github.com/nope-design-playground/tools" data-i18n="github">Open source su GitHub</a> · <span data-i18n="mit">Codice MIT</span> · <a href="shared/index.html" data-i18n="ds">Design system</a></p>
     </footer>
   </main>
 
-  <script src="shared/icons.js?v=20261209"></script>
-  <script src="shared/nope.js?v=20261209"></script>
+  <script src="shared/icons.js?v=20261214"></script>
+  <script src="shared/nope.js?v=20261214"></script>
   <script>
-    var grid = document.getElementById("tools");
-    grid.innerHTML = NOPE_TOOLS.map(function (tool) {
-      var inner = nopeIcon(tool.icon) +
-        "<h3>" + tool.name + "</h3>" +
-        "<p>" + tool.description + "</p>" +
-        (tool.soon ? '<span class="tag">In arrivo</span>' : "");
-      return tool.soon
-        ? '<div class="card tool-card is-soon">' + inner + "</div>"
-        : '<a class="card tool-card" href="' + tool.path + 'index.html">' + inner + "</a>";
-    }).join("");
+    var TEXT = {
+      it: {
+        skip: "Vai ai tool", language: "Lingua", fullscreen: "Schermo intero", exitFullscreen: "Esci dallo schermo intero",
+        intro1: "Un set di strumenti digitali per attività di Design Thinking, workshop, lezioni.",
+        intro2: "Tutti gli strumenti sono gratuiti e open-source.",
+        toolsTitle: "Strumenti", open: "Apri", soon: "In arrivo",
+        privacy: "I tool sono sviluppati in html/css/javascript statici. Tutto avviene in locale: nessun server, nessun cookie, nessun tracciamento.",
+        github: "Open source su GitHub", mit: "Codice MIT", ds: "Design system"
+      },
+      en: {
+        skip: "Skip to the tools", language: "Language", fullscreen: "Full screen", exitFullscreen: "Exit full screen",
+        intro1: "A set of digital tools for Design Thinking activities, workshops and classes.",
+        intro2: "All tools are free and open source.",
+        toolsTitle: "Tools", open: "Open", soon: "Coming soon",
+        privacy: "The tools are built with static html/css/javascript. Everything runs locally: no server, no cookies, no tracking.",
+        github: "Open source on GitHub", mit: "MIT code", ds: "Design system"
+      }
+    };
+    var t = function (key) { return TEXT[nope.lang][key]; };
+
+    // Card dei tool: quelli pronti hanno il bottone "Apri", quelli in arrivo un'etichetta
+    function renderTools() {
+      document.getElementById("tools").innerHTML = NOPE_TOOLS.map(function (tool) {
+        var action = tool.soon
+          ? '<span class="tag">' + t("soon") + "</span>"
+          : '<a class="btn btn--yellow" href="' + tool.path + 'index.html" aria-label="' + t("open") + " " + tool.name + '">' +
+              nopeIcon("arrow-right") + "<span>" + t("open") + "</span></a>";
+        return '<li><article class="card tool-card' + (tool.soon ? " is-soon" : "") + '">' +
+          nopeIcon(tool.icon) +
+          "<h3>" + tool.name + "</h3>" +
+          "<p>" + tool.description[nope.lang] + "</p>" +
+          action + "</article></li>";
+      }).join("");
+    }
+
+    var langSwitch = document.getElementById("lang");
+    var fullscreenBtn = document.getElementById("fullscreen");
+
+    function applyLanguage() {
+      nope.applyTexts(TEXT);
+      langSwitch.querySelector('input[value="' + nope.lang + '"]').checked = true;
+      fullscreenBtn.setAttribute("aria-label", document.fullscreenElement ? t("exitFullscreen") : t("fullscreen"));
+      renderTools();
+    }
+
+    langSwitch.addEventListener("change", function (e) { nope.setLang(e.target.value); applyLanguage(); });
+    fullscreenBtn.addEventListener("click", nope.toggleFullscreen);
+    document.addEventListener("fullscreenchange", function () {
+      fullscreenBtn.innerHTML = nopeIcon(document.fullscreenElement ? "compress" : "expand");
+      fullscreenBtn.setAttribute("aria-label", document.fullscreenElement ? t("exitFullscreen") : t("fullscreen"));
+    });
+
+    nope.initDrawer("");
+    applyLanguage();
   </script>
 </body>
 </html>
